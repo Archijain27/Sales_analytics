@@ -128,17 +128,7 @@ The small cohort sizes mean percentages can change sharply when one customer ret
 ## How to run
 
 1. Restore the provided Northwind PostgreSQL dump into a database.
-2. Open the database in pgAdmin, DBeaver, or `psql`.
+2. Open the database in pgAdmin.
 3. Run the SQL files in order, `01` through `10`. Each file is a separate question and can also be run independently.
 4. Review the result grid for each query. Q8 returns one row per cohort and month number, so it can be exported or pivoted for a spreadsheet-style cohort matrix.
 
-## Notes and assumptions
-
-- Revenue uses the order-line discount: `unit_price * quantity * (1 - discount)`.
-- Monthly and annual revenue are grouped by `orders.order_date`.
-- The YoY query uses calendar-year totals. Partial years are explicitly flagged above.
-- Repeat purchase means at least two distinct orders in the available dataset period.
-- Cohort month is the first order month observed for each customer in this dataset; it may not be the customer's true first-ever purchase outside the dataset.
-- Cohort activity is monthly and counts a customer once per month, even if they placed multiple orders that month.
-- Shipping variance is `shipped_date - required_date`, not actual delivery delay.
-- The data-quality query is a targeted set of checks, not a complete audit.
